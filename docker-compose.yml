@@ -1,0 +1,95 @@
+services:
+  db_sql:
+    image: postgres:17.5-alpine3.22
+    container_name: Postgres    
+    env_file:
+      - .env
+    volumes:
+      - db_postgres_data:/var/lib/postgresql/data
+    networks:
+      - postgres
+  # db_nosql:
+  #   image: mongo
+  #   container_name: Mongodb
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - db_mongo_data:/data/db
+  #   networks:
+  #     - mongodb
+  # zookeeper:
+  #   image: docker.io/bitnami/zookeeper:latest
+  #   container_name: Zookeeper
+  #   ports:
+  #     - "2181:2181"
+  #   environment:
+  #     - ALLOW_ANONYMOUS_LOGIN=yes
+  #   volumes:
+  #     - "zookeeper_data:/bitnami"      
+  # kafka:
+  #   image: 'bitnami/kafka:latest'
+  #   container_name: Kafka
+  #   environment:
+  #     - KAFKA_CFG_NODE_ID=0
+  #     - KAFKA_CFG_PROCESS_ROLES=controller,broker
+  #     - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+  #     - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+  #     - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093
+  #     - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+  #   networks:
+  #     - kafka
+  #   depends_on:
+  #     - zookeeper
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: Prometheus
+  #   ports:
+  #     - 9090:9090
+  #   networks:
+  #     - prometheus
+  # grafana:
+  #   image: grafana/grafana-enterprise
+  #   container_name: Grafana
+  #   restart: unless-stopped 
+  #   environment:
+  #    - GF_SERVER_ROOT_URL=http://my.grafana.server/
+  #    - GF_INSTALL_PLUGINS=grafana-clock-panel
+  #   ports:
+  #     - 3000:3000
+  #   volumes:
+  #    - 'grafana_data:/var/lib/grafana'
+  # localstack:
+  #   container_name: localstack
+  #   image: localstack/localstack
+  #   ports:
+  #     - "127.0.0.1:4566:4566"            # LocalStack Gateway
+  #     - "127.0.0.1:4510-4559:4510-4559"  # external services port range
+  #   environment:
+  #     # LocalStack configuration: https://docs.localstack.cloud/references/configuration/
+  #     - DEBUG=${DEBUG:-0}
+  #   volumes:
+  #     - "${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack"
+  #     - "/var/run/docker.sock:/var/run/docker.sock"
+  # jenkins:
+  #   image: jenkins/jenkins:lts
+  #   container_name: Jenkins
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - jenkins_data:/var/jenkins_home
+  # ssh-agent:
+  #   image: jenkins/ssh-agent
+
+volumes:
+  db_postgres_data:
+  # db_mongo_data:
+  # zookeeper_data:
+  # kafka_data:
+  # grafana_data:
+  # jenkins_data:
+  
+networks:
+  postgres:
+  # mongodb:
+  # kafka:
+  # prometheus:
