@@ -62,16 +62,6 @@ services:
       - grafana_data:/var/lib/grafana
     restart: always
 
-  servico_etc:
-    build:
-      context: ./servico_etc
-    container_name: servico_etc
-    env_file:
-      - ./irrigacao-iot/.env
-    depends_on:
-      - mosquitto
-    restart: always
-
 volumes:
   influxdb_data:
   prometheus_data:
